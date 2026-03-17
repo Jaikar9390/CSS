@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <head>
+      <meta charset="utf-8" />
+      <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+      <title></title>
+      <meta name="description" content="" />
+      <meta name="viewport" content="width=device-width, initial-scale=1" />
+      <!-- Link to your external style.css file -->
+      <link rel="stylesheet" href="index.css" />
+      <!-- Include Lexend font link (optional if you prefer Google Fonts) -->
+      <link
+        href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600&display=swap"
+        rel="stylesheet"
+      />
+    </head>
+  </head>
+  <body>
+    <div class="page">
+      <div class="navbar">
+        <img src="./images/leftarrow.png" />
+        <p class="edit-profile">Edit profile</p>
+        <p class="save-changes">Save changes</p>
+      </div>
+
+      <!-- Custom Popup for Save Confirmation -->
+      <!-- <div class="custom-popup" id="customPopup">
+        <div class="popup-content">
+          <p>Do you want to save the changes?</p>
+          <button id="confirmSave">Save</button>
+          <button id="cancelSave">Cancel</button>
+        </div>
+      </div> -->
+
+      <!-- The rest of your content goes here -->
+
+      <div class="images-div">
+        <img src="./images/pic1.png" />
+        <img src="./images/pic2.png" />
+        <img src="./images/pic3.png" />
+      </div>
+      <div class="Access">
+        <!-- <nav class="tick">
+          <img class="tickbtn" src="./images/tick2.png" />
+        </nav> -->
+        <nav class="tick" onclick="toggleTick()">
+          <div class="tick-container">
+            <img id="tickbtn" src="./images/tick2.png" />
+          </div>
+        </nav>
+
+        <script>
+          function toggleTick() {
+            let tick = document.querySelector(".tick");
+            let img = document.getElementById("tickbtn");
+
+            tick.classList.toggle("changed");
+
+            if (tick.classList.contains("changed")) {
+              img.src = "./images/tick.png"; // Change to a different tick image
+            } else {
+              img.src = "./images/tick2.png"; // Revert to default
+            }
+          }
+        </script>
+
+        <nav class="Aces">
+          <p>Access on request only</p>
+        </nav>
+      </div>
+      <div class="Basic">
+        <p>Basic details</p>
+      </div>
+      <div class="Sophia-Paul">
+        <form>
+          <input type="text" class="Sophia" placeholder="Sophia" />
+        </form>
+        <form>
+          <input type="text" class="Paul" placeholder="Paul" />
+        </form>
+        <form>
+          <input type="text" class="Sept" placeholder="22 September 1990" />
+        </form>
+        <form>
+          <input
+            type="text"
+            class="looking"
+            placeholder="I'm looking for a partner who is genuine, \n respectful, and
+          values open communication.\Someone who is ready for a committed
+          relationship, shares similar values, and wants to build a future
+          together."
+          />
+        </form>
+      </div>
+      <!-- <div class="info">
+        <nav class="christian">
+          <img src="./images/christian.png" />
+          <div class="christ-box">
+            <p>Christian, Roman Catholic</p>
+            <nav class="downarrow">
+              <img src="./images/downarrow.png" />
+            </nav>
+          </div>
+        </nav>
+        <nav class="location">
+          <img src="./images/location.png" />
+          <div class="Bang">
+            <p>Bangalore, India</p>
+            <nav class="downarrow">
+              <img src="./images/downarrow.png" />
+            </nav>
+          </div>
+        </nav>
+        <nav class="kannada">
+          <img src="./images/kannada.png" />
+          <nav class="kannada-box">
+            <p>Kannada</p>
+            <nav class="downarrow">
+              <img src="./images/downarrow.png" />
+            </nav>
+          </nav>
+        </nav>
+        <nav class="Never-married">
+          <img src="./images/nevermarried.png" />
+          <nav class="Never-box">
+            <p>Never married</p>
+            <nav class="downarrow">
+              <img src="./images/downarrow.png" />
+            </nav>
+          </nav>
+        </nav>
+      </div> -->
+      <div class="info">
+        <!-- Religion Selection -->
+        <nav class="christian">
+          <img src="./images/christian.png" />
+          <div class="christ-box">
+            <p id="religionText">Christian, Roman Catholic</p>
+            <nav class="downarrow" onclick="toggleDropdown('religionDropdown')">
+              <img src="./images/downarrow.png" />
+            </nav>
+            <div class="dropdown" id="religionDropdown">
+              <p onclick="updateSelection('religionText', 'Christian')">
+                Christian
+              </p>
+              <p onclick="updateSelection('religionText', 'Hindu')">Hindu</p>
+              <p onclick="updateSelection('religionText', 'Muslim')">Muslim</p>
+              <p onclick="updateSelection('religionText', 'Buddhism')">
+                Buddhism
+              </p>
+            </div>
+          </div>
+        </nav>
+
+        <!-- Location Selection -->
+        <nav class="location">
+          <img src="./images/location.png" />
+          <div class="Bang">
+            <p id="locationText">Bangalore, India</p>
+            <nav class="downarrow" onclick="toggleDropdown('locationDropdown')">
+              <img src="./images/downarrow.png" />
+            </nav>
+            <div class="dropdown" id="locationDropdown">
+              <p onclick="updateSelection('locationText', 'Mumbai, India')">
+                Mumbai, India
+              </p>
+              <p onclick="updateSelection('locationText', 'Delhi, India')">
+                Delhi, India
+              </p>
+              <p onclick="updateSelection('locationText', 'New York, USA')">
+                New York, USA
+              </p>
+              <p onclick="updateSelection('locationText', 'Bangalore, India')">
+                Bangalore, India
+              </p>
+            </div>
+          </div>
+        </nav>
+
+        <!-- Language Selection -->
+        <nav class="kannada">
+          <img src="./images/kannada.png" />
+          <div class="kannada-box">
+            <p id="languageText">Kannada</p>
+            <nav class="downarrow" onclick="toggleDropdown('languageDropdown')">
+              <img src="./images/downarrow.png" />
+            </nav>
+            <div class="dropdown" id="languageDropdown">
+              <p onclick="updateSelection('languageText', 'English')">
+                English
+              </p>
+              <p onclick="updateSelection('languageText', 'Hindi')">Hindi</p>
+              <p onclick="updateSelection('languageText', 'Tamil')">Tamil</p>
+              <p onclick="updateSelection('languageText', 'Telugu')">Telugu</p>
+              <p onclick="updateSelection('languageText', 'Kannada')">
+                Kannada
+              </p>
+            </div>
+          </div>
+        </nav>
+
+        <!-- Marital Status Selection -->
+        <nav class="Never-married">
+          <img src="./images/nevermarried.png" />
+          <div class="Never-box">
+            <p id="maritalText">Never married</p>
+            <nav class="downarrow" onclick="toggleDropdown('maritalDropdown')">
+              <img src="./images/downarrow.png" />
+            </nav>
+            <div class="dropdown" id="maritalDropdown">
+              <p onclick="updateSelection('maritalText', 'Married')">Married</p>
+              <p onclick="updateSelection('maritalText', 'Divorced')">
+                Divorced
+              </p>
+              <p onclick="updateSelection('maritalText', 'Single')">Single</p>
+            </div>
+          </div>
+        </nav>
+      </div>
+
+      <!-- <script>
+        // Function to toggle dropdown visibility
+        function toggleDropdown(id) {
+          document.getElementById(id).classList.toggle("show");
+        }
+
+        // Function to update the selected text
+        function updateSelection(textId, newText) {
+          document.getElementById(textId).innerText = newText;
+
+          // Store selection in localStorage
+          localStorage.setItem(textId, newText);
+
+          // Hide dropdown after selection
+          document.querySelectorAll(".dropdown").forEach((dropdown) => {
+            dropdown.classList.remove("show");
+          });
+        }
+
+        // Function to load stored selections on page load
+        window.onload = function () {
+          [
+            "religionText",
+            "locationText",
+            "languageText",
+            "maritalText",
+          ].forEach((id) => {
+            if (localStorage.getItem(id)) {
+              document.getElementById(id).innerText = localStorage.getItem(id);
+            }
+          });
+        };
+      </script> -->
+
+      <!-- <div class="Family">
+        <p>Family details</p>
+      </div>
+      <div class="Add-family">
+        <p>+ Add family member</p>
+      </div>
+      <div class="Father">
+        <p>Father</p>
+        <nav class="downarrow" onclick="toggleDropdown('fatherDropdown')">
+          <img src="./images/downarrow.png" />
+        </nav>
+        <div class="dropdown" id="fatherDropdown">
+          <p onclick="updateSelection('fatherText', 'Father')">Father</p>
+          <p onclick="updateSelection('fatherText', 'Mother')">Mother</p>
+          <p onclick="updateSelection('fatherText', 'Sister')">Sister</p>
+          <p onclick="updateSelection('fatherText', 'Brother')">Brother</p>
+          <p onclick="updateSelection('fatherText', 'Guardian')">Guardian</p>
+        </div>
+      </div>
+      <form>
+        <input type="text" class="Paul-Thomas" placeholder="Paul Thomas" />
+      </form>
+      <div class="Architect">
+        <p>Architect</p>
+        <nav class="downarrow" onclick="toggleDropdown('jobDropdown')">
+          <img src="./images/downarrow.png" />
+        </nav>
+        <div class="dropdown" id="jobDropdown">
+          <p onclick="updateSelection('jobText', 'IT')">IT</p>
+          <p onclick="updateSelection('jobText', 'Doctor')">Doctor</p>
+          <p onclick="updateSelection('jobText', 'Architect')">Architect</p>
+          <p onclick="updateSelection('jobText', 'Nurse')">Nurse</p>
+          <p onclick="updateSelection('jobText', 'Businessman')">Businessman</p>
+        </div>
+      </div>
+      <form>
+        <input
+          type-="text"
+          class="seasoned"
+          placeholder="A seasoned architect based in the UK with 26 \n years of experience
+        in designing, planning,<br />
+        delivering a while range of architectural<br />
+        projects."
+        />
+      </form> -->
+
+      <div class="Family">
+        <p>Family details</p>
+      </div>
+
+      <div class="Add-family">
+        <p>+ Add family member</p>
+      </div>
+
+      <!-- Father Section -->
+      <div class="Father">
+        <p id="fatherText">Father</p>
+        <nav class="downarrow" onclick="toggleDropdown('fatherDropdown')">
+          <img src="./images/downarrow.png" />
+        </nav>
+        <div class="dropdown" id="fatherDropdown">
+          <p onclick="updateSelection('fatherText', 'Father')">Father</p>
+          <p onclick="updateSelection('fatherText', 'Mother')">Mother</p>
+          <p onclick="updateSelection('fatherText', 'Sister')">Sister</p>
+          <p onclick="updateSelection('fatherText', 'Brother')">Brother</p>
+          <p onclick="updateSelection('fatherText', 'Guardian')">Guardian</p>
+        </div>
+      </div>
+
+      <form>
+        <input type="text" class="Paul-Thomas" placeholder="Paul Thomas" />
+      </form>
+
+      <!-- Job Section -->
+      <div class="Architect">
+        <p id="jobText">Architect</p>
+        <nav class="downarrow" onclick="toggleDropdown('jobDropdown')">
+          <img src="./images/downarrow.png" />
+        </nav>
+        <div class="dropdown" id="jobDropdown">
+          <p onclick="updateSelection('jobText', 'IT')">IT</p>
+          <p onclick="updateSelection('jobText', 'Doctor')">Doctor</p>
+          <p onclick="updateSelection('jobText', 'Architect')">Architect</p>
+          <p onclick="updateSelection('jobText', 'Nurse')">Nurse</p>
+          <p onclick="updateSelection('jobText', 'Businessman')">Businessman</p>
+        </div>
+      </div>
+
+      <form>
+        <input
+          type="text"
+          class="seasoned"
+          placeholder="A seasoned architect based in the UK with 26 years of experience in designing, planning, delivering a wide range of architectural projects."
+        />
+      </form>
+
+      <!-- <div class="edu-career">
+        <p>Education and career</p>
+      </div>
+      <div class="career">
+        <nav class="M-Tech">
+          <img src="./images/MTech.png" />
+          <nav class="MTech">
+            <p>M Tech</p>
+            <nav class="downarrow" onclick="toggleDropdown('studyDropdown')">
+              <img src="./images/downarrow.png" />
+            </nav>
+            <div class="dropdown" id="studyDropdown">
+              <p onclick="updateSelection('studyText', 'M Tech')">M Tech</p>
+              <p onclick="updateSelection('studyText', 'B Tech')">B Tech</p>
+              <p onclick="updateSelection('studyText', 'MBBS')">MBBS</p>
+              <p onclick="updateSelection('studyText', 'BSC ')">BSC</p>
+              <p onclick="updateSelection('studyText', 'B.COM')">B.COM</p>
+            </div>
+          </nav>
+        </nav>
+        <nav class="Bits">
+          <img src="./images/Bitspilanni.png" />
+          <nav class="BitsPilani">
+            <p>Bits Pilani</p>
+            <nav class="downarrow" onclick="toggleDropdown('collegeDropdown')">
+              <img src="./images/downarrow.png" />
+            </nav>
+            <div class="dropdown" id="collegeDropdown">
+              <p onclick="updateSelection('collegeText', 'Bits Pilani')">
+                Bits Pilani
+              </p>
+              <p onclick="updateSelection('collegeText', 'S.R.K')">S.R.K</p>
+              <p onclick="updateSelection('collegeText', 'Loyola')">Loyola</p>
+              <p onclick="updateSelection('collegeText', 'VR Siddhartha')">
+                VR Siddhartha
+              </p>
+              <p onclick="updateSelection('collegeText', 'KLU')">KLU</p>
+            </div>
+          </nav>
+        </nav>
+        <nav class="Data">
+          <img src="./images/Daraanalyst.png" />
+          <nav class="Data-Analyst">
+            <p>Data Analyst</p>
+            <nav class="downarrow" onclick="toggleDropdown('job-roleDropdown')">
+              <img src="./images/downarrow.png" />
+            </nav>
+            <div class="dropdown" id="job-roleDropdown">
+              <p onclick="updateSelection('job-roleText', 'Data Analyst')">
+                Data Analyst
+              </p>
+              <p onclick="updateSelection('job-roleText', 'Front-end')">
+                Front-end
+              </p>
+              <p onclick="updateSelection('job-roleText', 'Back-end')">
+                Back-end
+              </p>
+              <p onclick="updateSelection('job-roleText', 'Full stack')">
+                Full stack
+              </p>
+            </div>
+          </nav>
+        </nav>
+        <nav class="Data">
+          <img src="./images/LPA.png" />
+          <form>
+            <input type="text" class="Data-Analyst" placeholder="60LPA" />
+          </form>
+        </nav>
+        <form>
+          <textarea name="" class="careeer-goals">Add career goals</textarea>
+        </form>
+      </div> -->
+
+      <div class="edu-career">
+        <p>Education and Career</p>
+      </div>
+
+      <div class="career">
+        <!-- Study Field -->
+        <div class="M-Tech">
+          <img src="./images/MTech.png" />
+          <div class="MTech">
+            <p id="studyText">M Tech</p>
+            <img
+              src="./images/downarrow.png"
+              class="downarrow"
+              onclick="toggleDropdown('studyDropdown')"
+            />
+            <div class="dropdown" id="studyDropdown">
+              <p onclick="updateSelection('studyText', 'M Tech')">M Tech</p>
+              <p onclick="updateSelection('studyText', 'B Tech')">B Tech</p>
+              <p onclick="updateSelection('studyText', 'MBBS')">MBBS</p>
+              <p onclick="updateSelection('studyText', 'BSC')">BSC</p>
+              <p onclick="updateSelection('studyText', 'B.COM')">B.COM</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- College -->
+        <div class="Bits">
+          <img src="./images/Bitspilanni.png" />
+          <div class="BitsPilani">
+            <p id="collegeText">Bits Pilani</p>
+            <img
+              src="./images/downarrow.png"
+              class="downarrow"
+              onclick="toggleDropdown('collegeDropdown')"
+            />
+            <div class="dropdown" id="collegeDropdown">
+              <p onclick="updateSelection('collegeText', 'Bits Pilani')">
+                Bits Pilani
+              </p>
+              <p onclick="updateSelection('collegeText', 'S.R.K')">S.R.K</p>
+              <p onclick="updateSelection('collegeText', 'Loyola')">Loyola</p>
+              <p onclick="updateSelection('collegeText', 'VR Siddhartha')">
+                VR Siddhartha
+              </p>
+              <p onclick="updateSelection('collegeText', 'KLU')">KLU</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Job Role -->
+        <div class="Data">
+          <img src="./images/Daraanalyst.png" />
+          <div class="Data-Analyst">
+            <p id="jobRoleText">Data Analyst</p>
+            <img
+              src="./images/downarrow.png"
+              class="downarrow"
+              onclick="toggleDropdown('jobRoleDropdown')"
+            />
+            <div class="dropdown" id="jobRoleDropdown">
+              <p onclick="updateSelection('jobRoleText', 'Data Analyst')">
+                Data Analyst
+              </p>
+              <p onclick="updateSelection('jobRoleText', 'Front-end')">
+                Front-end
+              </p>
+              <p onclick="updateSelection('jobRoleText', 'Back-end')">
+                Back-end
+              </p>
+              <p onclick="updateSelection('jobRoleText', 'Full stack')">
+                Full stack
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Salary Input -->
+        <div class="Data">
+          <img src="./images/LPA.png" />
+          <form>
+            <input type="text" class="Data-Ana" placeholder="60LPA" />
+          </form>
+        </div>
+
+        <!-- Career Goals -->
+        <form>
+          <!-- <textarea class="career-goals" type="text" >Add career goals</textarea> -->
+          <!-- <input
+            type="text"
+            class="career-goals"
+            placeholder="Add career goals"
+          /> -->
+          <form>
+            <textarea name="" class="careeer-goals">Add career goals</textarea>
+          </form>
+        </form>
+      </div>
+
+      <!-- <div class="Physical-attributes">
+        <div class="Physical">
+          <p>Physical attributes</p>
+        </div>
+        <div class="height">
+          <div class="height-img">
+            <img src="./images/height.png" />
+            <nav class="ft">
+              <p>5 ft</p>
+              <nav
+                class="downarrow"
+                onclick="toggleDropdown('height-ftDropdown')"
+              >
+                <img src="./images/downarrow.png" />
+              </nav>
+              <div class="dropdown" id="height-ftDropdown">
+                <p onclick="updateSelection('height-ftText', '2')">2</p>
+                <p onclick="updateSelection('height-ftText', '3')">3</p>
+                <p onclick="updateSelection('height-ftText', '4')">4</p>
+                <p onclick="updateSelection('height-ftText', '5')">5</p>
+                <p onclick="updateSelection('height-ftText', '6')">6</p>
+                <p onclick="updateSelection('height-ftText', '7')">7</p>
+                <p onclick="updateSelection('height-ftText', '8')">8</p>
+              </div>
+            </nav>
+            <nav class="inches">
+              <p>7 Inches</p>
+              <nav
+                class="downarrow"
+                onclick="toggleDropdown('height-inchDropdown')"
+              >
+                <img src="./images/downarrow.png" />
+              </nav>
+              <div class="dropdown" id="height-inchDropdown">
+                <p onclick="updateSelection('height-inchText', '1')">1</p>
+                <p onclick="updateSelection('height-inchText', '2')">2</p>
+                <p onclick="updateSelection('height-inchText', '3')">3</p>
+                <p onclick="updateSelection('height-inchText', '4')">4</p>
+                <p onclick="updateSelection('height-inchText', '5')">5</p>
+                <p onclick="updateSelection('height-inchText', '6')">6</p>
+                <p onclick="updateSelection('height-inchText', '7')">7</p>
+                <p onclick="updateSelection('height-inchText', '8')">8</p>
+                <p onclick="updateSelection('height-inchText', '9')">9</p>
+                <p onclick="updateSelection('height-inchText', '10')">10</p>
+                <p onclick="updateSelection('height-inchText', '11')">11</p>
+                <p onclick="updateSelection('height-inchText', '12')">12</p>
+              </div>
+            </nav>
+          </div>
+        </div>
+        <nav class="weight">
+          <img src="./images/weights.png" />
+          <form>
+            <input type="text" class="Data-Analyst" placeholder="60KGs" />
+          </form>
+        </nav>
+        <nav class="Normal">
+          <img src="./images/inches.png" />
+          <nav class="Data-Analyst">
+            <p>Normal</p>
+
+            <nav class="downarrow" onclick="toggleDropdown('bodyDropdown')">
+              <img src="./images/downarrow.png" />
+            </nav>
+            <div class="dropdown" id="bodyDropdown">
+              <p onclick="updateSelection('bodyText', 'Slim')">Slim</p>
+              <p onclick="updateSelection('bodyText', 'Normal')">Normal</p>
+              <p onclick="updateSelection('bodyText', 'Fat')">Fat</p>
+            </div>
+          </nav>
+        </nav>
+        <nav class="Snow">
+          <img src="./images/snowwhite.png" />
+          <nav class="Data-Analyst">
+            <p>Snow white</p>
+            <nav class="downarrow" onclick="toggleDropdown('colorDropdown')">
+              <img src="./images/downarrow.png" />
+            </nav>
+            <div class="dropdown" id="colorDropdown">
+              <p onclick="updateSelection('colorText', 'Snow white')">
+                Snow white
+              </p>
+              <p onclick="updateSelection('colorText', 'White')">White</p>
+              <p onclick="updateSelection('colorText', 'Black')">Black</p>
+              <p onclick="updateSelection('colorText', 'Dusky')">Dusky</p>
+            </div>
+          </nav>
+        </nav>
+      </div> -->
+      <div class="Physical-attributes">
+        <div class="Physical">
+          <p>Physical attributes</p>
+        </div>
+        <div class="height">
+          <div class="height-img">
+            <img src="./images/height.png" />
+            <nav class="ft">
+              <p id="height-ftText">5 ft</p>
+              <nav
+                class="downarrow"
+                onclick="toggleDropdown('height-ftDropdown')"
+              >
+                <img src="./images/downarrow.png" />
+              </nav>
+              <div class="dropdown" id="height-ftDropdown">
+                <p onclick="updateSelection('height-ftText', '2 ft')">2 ft</p>
+                <p onclick="updateSelection('height-ftText', '3 ft')">3 ft</p>
+                <p onclick="updateSelection('height-ftText', '4 ft')">4 ft</p>
+                <p onclick="updateSelection('height-ftText', '5 ft')">5 ft</p>
+                <p onclick="updateSelection('height-ftText', '6 ft')">6 ft</p>
+                <p onclick="updateSelection('height-ftText', '7 ft')">7 ft</p>
+                <p onclick="updateSelection('height-ftText', '8 ft')">8 ft</p>
+              </div>
+            </nav>
+            <nav class="inches">
+              <p id="height-inchText">7 Inches</p>
+              <nav
+                class="downarrow"
+                onclick="toggleDropdown('height-inchDropdown')"
+              >
+                <img src="./images/downarrow.png" />
+              </nav>
+              <div class="dropdown" id="height-inchDropdown">
+                <p onclick="updateSelection('height-inchText', '1 Inch')">
+                  1 Inch
+                </p>
+                <p onclick="updateSelection('height-inchText', '2 Inches')">
+                  2 Inches
+                </p>
+                <p onclick="updateSelection('height-inchText', '3 Inches')">
+                  3 Inches
+                </p>
+                <p onclick="updateSelection('height-inchText', '4 Inches')">
+                  4 Inches
+                </p>
+                <p onclick="updateSelection('height-inchText', '5 Inches')">
+                  5 Inches
+                </p>
+                <p onclick="updateSelection('height-inchText', '6 Inches')">
+                  6 Inches
+                </p>
+                <p onclick="updateSelection('height-inchText', '7 Inches')">
+                  7 Inches
+                </p>
+                <p onclick="updateSelection('height-inchText', '8 Inches')">
+                  8 Inches
+                </p>
+                <p onclick="updateSelection('height-inchText', '9 Inches')">
+                  9 Inches
+                </p>
+                <p onclick="updateSelection('height-inchText', '10 Inches')">
+                  10 Inches
+                </p>
+                <p onclick="updateSelection('height-inchText', '11 Inches')">
+                  11 Inches
+                </p>
+                <p onclick="updateSelection('height-inchText', '12 Inches')">
+                  12 Inches
+                </p>
+              </div>
+            </nav>
+          </div>
+        </div>
+        <nav class="weight">
+          <img src="./images/weights.png" />
+          <form>
+            <input type="text" class="Data-Analyst" placeholder="60 KGs" />
+          </form>
+        </nav>
+        <nav class="Normal">
+          <img src="./images/inches.png" />
+          <nav class="Data-Analyst">
+            <p id="bodyText">Normal</p>
+            <nav class="downarrow" onclick="toggleDropdown('bodyDropdown')">
+              <img src="./images/downarrow.png" />
+            </nav>
+            <div class="dropdown" id="bodyDropdown">
+              <p onclick="updateSelection('bodyText', 'Slim')">Slim</p>
+              <p onclick="updateSelection('bodyText', 'Normal')">Normal</p>
+              <p onclick="updateSelection('bodyText', 'Fat')">Fat</p>
+            </div>
+          </nav>
+        </nav>
+        <nav class="Snow">
+          <img src="./images/snowwhite.png" />
+          <nav class="Data-Analyst">
+            <p id="colorText">Snow white</p>
+            <nav class="downarrow" onclick="toggleDropdown('colorDropdown')">
+              <img src="./images/downarrow.png" />
+            </nav>
+            <div class="dropdown" id="colorDropdown">
+              <p onclick="updateSelection('colorText', 'Snow white')">
+                Snow white
+              </p>
+              <p onclick="updateSelection('colorText', 'White')">White</p>
+              <p onclick="updateSelection('colorText', 'Black')">Black</p>
+              <p onclick="updateSelection('colorText', 'Dusky')">Dusky</p>
+            </div>
+          </nav>
+        </nav>
+      </div>
+
+      <style>
+        .dropdown {
+          display: none;
+          position: absolute;
+          background-color: white;
+          border: 1px solid #ccc;
+          padding: 5px;
+          z-index: 100;
+        }
+
+        .dropdown p {
+          margin: 0;
+          padding: 5px;
+          cursor: pointer;
+        }
+
+        .dropdown p:hover {
+          background-color: #f0f0f0;
+        }
+
+        .dropdown.show {
+          display: block;
+        }
+      </style>
+
+      <script>
+        function toggleDropdown(id) {
+          document.querySelectorAll(".dropdown").forEach((dropdown) => {
+            if (dropdown.id !== id) {
+              dropdown.classList.remove("show");
+            }
+          });
+          document.getElementById(id).classList.toggle("show");
+        }
+
+        function updateSelection(textId, newText) {
+          document.getElementById(textId).innerText = newText;
+          localStorage.setItem(textId, newText);
+
+          document.querySelectorAll(".dropdown").forEach((dropdown) => {
+            dropdown.classList.remove("show");
+          });
+        }
+
+        window.onload = function () {
+          ["height-ftText", "height-inchText", "bodyText", "colorText"].forEach(
+            (id) => {
+              if (localStorage.getItem(id)) {
+                document.getElementById(id).innerText =
+                  localStorage.getItem(id);
+              }
+            }
+          );
+        };
+      </script>
+
+      <div class="Habits">
+        <div class="Physical">
+          <p>Habits</p>
+        </div>
+        <!-- 
+         -->
+         <div class="line1">
+          <nav class="smoking" onclick="togglesmoking()">
+            <img id="smokingbtn" src="./images/tick2.png" alt="" />
+            <p>Smoking</p>
+          </nav>
+        </div>
+        
+        <script>
+          function togglesmoking() {
+            let smoking = document.querySelector(".smoking"); // Fixed selector
+            let img = document.getElementById("smokingbtn"); // Updated ID to match the image
+        
+            smoking.classList.toggle("changed");
+        
+            if (smoking.classList.contains("changed")) {
+              img.src = "./images/tick.png"; // Change to a different tick image
+            } else {
+              img.src = "./images/tick2.png"; // Revert to default
+            }
+          }
+        </script>
+        
+          <!-- <nav class="social">
+            <img id="tickbtn" src="./images/tick2.png" alt="" />
+            <p>Social drink</p>
+          </nav>
+          <script>
+            function togglesmoking() {
+              let social = document.querySelector(".social"); // Fixed selector
+              let img = document.getElementById("socialbtn"); // Updated ID to match the image
+          
+              social.classList.toggle("changed");
+          
+              if (social.classList.contains("changed")) {
+                img.src = "./images/tick.png"; // Change to a different tick image
+              } else {
+                img.src = "./images/tick2.png"; // Revert to default
+              }
+            }
+          </script> -->
+          <nav class="social" onclick="togglesocial()">
+            <img id="socialbtn" src="./images/tick2.png" alt="" />
+            <p>Social drink</p>
+          </nav>
+          
+          <script>
+            function togglesocial() {
+              let social = document.querySelector(".social"); // Correct selector
+              let img = document.getElementById("socialbtn"); // Updated ID to match the image
+          
+              social.classList.toggle("changed");
+          
+              if (social.classList.contains("changed")) {
+                img.src = "./images/tick.png"; // Change to a different tick image
+              } else {
+                img.src = "./images/tick2.png"; // Revert to default
+              }
+            }
+          </script>
+          
+          
+          <nav class="coffee" onclick="togglecoffee()">
+            <img id="coffeebtn" src="./images/tick2.png" alt="" />
+            <p>Coffee</p>
+          </nav>
+          <script>
+          function togglecoffee() {
+            let coffee = document.querySelector(".coffee"); // Fixed selector
+            let img = document.getElementById("coffeebtn"); // Updated ID to match the image
+          
+            coffee.classList.toggle("changed");
+          
+            if (coffee.classList.contains("changed")) {
+              img.src = "./images/tick.png"; // Change to a different tick image
+            } else {
+              img.src = "./images/tick2.png"; // Revert to default
+            }
+          }
+          </script>
+        </div>
+        <div class="line2">
+          <nav class="Junk" onclick="toggleJunk()">
+            <img id="Junkbtn" src="./images/tick2.png" alt="" />
+            <p>Junk food</p>
+          </nav>
+          <script>
+            function toggleJunk() {
+  let Junk = document.querySelector(".Junk"); // Fixed selector
+  let img = document.getElementById("Junkbtn"); // Updated ID to match the image
+
+  Junk.classList.toggle("changed");
+
+  if (Junk.classList.contains("changed")) {
+    img.src = "./images/tick.png"; // Change to a different tick image
+  } else {
+    img.src = "./images/tick2.png"; // Revert to default
+  }
+}
+
+          </script>
+          <nav class="soft" onclick="togglesoft()">
+            <img id="softbtn" src="./images/tick2.png" alt="" />
+            <p>Soft drinks</p>
+          </nav>
+          <script>
+            function togglesoft() {
+              let soft = document.querySelector(".soft"); // Fixed selector
+              let img = document.getElementById("softbtn"); // Updated ID to match the image
+            
+              soft.classList.toggle("changed");
+            
+              if (soft.classList.contains("changed")) {
+                img.src = "./images/tick.png"; // Change to a different tick image
+              } else {
+                img.src = "./images/tick2.png"; // Revert to default
+              }
+            }
+            </script>
+          <nav class="vegan" onclick="togglevegan()">
+            <img id="veganbtn" src="./images/tick2.png" alt="" />
+            <p>Vegan</p>
+          </nav>
+          <script>
+            function togglevegan() {
+              let vegan = document.querySelector(".vegan"); // Fixed selector
+              let img = document.getElementById("veganbtn"); // Updated ID to match the image
+            
+              vegan.classList.toggle("changed");
+            
+              if (vegan.classList.contains("changed")) {
+                img.src = "./images/tick.png"; // Change to a different tick image
+              } else {
+                img.src = "./images/tick2.png"; // Revert to default
+              }
+            }
+            </script>
+        </div>
+        <div class="line3">
+          <nav class="late" onclick="togglelate()">
+            <img id="latebtn" src="./images/tick2.png" alt="" />
+            <p>Late sleeper</p>
+          </nav>
+          <script>
+            function togglelate() {
+              let late = document.querySelector(".late"); // Fixed selector
+              let img = document.getElementById("latebtn"); // Updated ID to match the image
+            
+              late.classList.toggle("changed");
+            
+              if (late.classList.contains("changed")) {
+                img.src = "./images/tick.png"; // Change to a different tick image
+              } else {
+                img.src = "./images/tick2.png"; // Revert to default
+              }
+            }
+            </script>
+        </div>
+      </div>
+      <div class="Hobies">
+        <div class="Physical">
+          <p>Hobbies and internets</p>
+        </div>
+        <div class="line1gaming">
+          <nav class="gaming" onclick="togglegaming()">
+            <img id="gamingbtn" src="./images/tick2.png" alt="" />
+            <p>Gaming</p>
+          </nav>
+          <script>
+            function togglegaming() {
+              let gaming = document.querySelector(".gaming"); // Fixed selector
+              let img = document.getElementById("gamingbtn"); // Updated ID to match the image
+            
+              gaming.classList.toggle("changed");
+            
+              if (gaming.classList.contains("changed")) {
+                img.src = "./images/tick.png"; // Change to a different tick image
+              } else {
+                img.src = "./images/tick2.png"; // Revert to default
+              }
+            }
+            </script>
+          <nav class="travel" onclick="toggletravel()">
+            <img id="travelbtn" src="./images/tick2.png" alt="" />
+            <p>Travel</p>
+          </nav>
+          <script>
+            function toggletravel() {
+              let travel = document.querySelector(".travel"); // Fixed selector
+              let img = document.getElementById("travelbtn"); // Updated ID to match the image
+            
+              travel.classList.toggle("changed");
+            
+              if (travel.classList.contains("changed")) {
+                img.src = "./images/tick.png"; // Change to a different tick image
+              } else {
+                img.src = "./images/tick2.png"; // Revert to default
+              }
+            }
+            </script>
+          <nav class="shopping" onclick="toggleshopping()">
+            <img id="shoppingbtn" src="./images/tick2.png" alt="" />
+            <p>Shopping</p>
+          </nav>
+          <script>
+            function toggleshopping() {
+              let shopping = document.querySelector(".shopping"); // Fixed selector
+              let img = document.getElementById("shoppingbtn"); // Updated ID to match the image
+            
+              shopping.classList.toggle("changed");
+            
+              if (shopping.classList.contains("changed")) {
+                img.src = "./images/tick.png"; // Change to a different tick image
+              } else {
+                img.src = "./images/tick2.png"; // Revert to default
+              }
+            }
+            </script>
+        </div>
+        <div class="line2">
+          <nav class="politics" onclick="togglepolitics()">
+            <img id="politicsbtn" src="./images/tick2.png" alt="" />
+            <p>Politics</p>
+          </nav>
+          <script>
+            function togglepolitics() {
+              let politics = document.querySelector(".politics"); // Fixed selector
+              let img = document.getElementById("politicsbtn"); // Updated ID to match the image
+            
+              politics.classList.toggle("changed");
+            
+              if (politics.classList.contains("changed")) {
+                img.src = "./images/tick.png"; // Change to a different tick image
+              } else {
+                img.src = "./images/tick2.png"; // Revert to default
+              }
+            }
+            </script>
+          <nav  class="sports" onclick="togglesports()">
+            <img id="sportsbtn" src="./images/tick2.png" alt="" />
+            <p>Sports</p>
+          </nav>
+          <script>
+            function togglesports() {
+              let sports = document.querySelector(".sports"); // Fixed selector
+              let img = document.getElementById("sportsbtn"); // Updated ID to match the image
+            
+              sports.classList.toggle("changed");
+            
+              if (sports.classList.contains("changed")) {
+                img.src = "./images/tick.png"; // Change to a different tick image
+              } else {
+                img.src = "./images/tick2.png"; // Revert to default
+              }
+            }
+            </script>
+          <nav class="trekking" onclick="toggletrekking()">
+            <img id="trekkingbtn" src="./images/tick2.png" alt="" />
+            <p>Trekking</p>
+          </nav>
+          <script>
+            function toggletrekking() {
+              let trekking = document.querySelector(".trekking"); // Fixed selector
+              let img = document.getElementById("trekkingbtn"); // Updated ID to match the image
+            
+              trekking.classList.toggle("changed");
+            
+              if (trekking.classList.contains("changed")) {
+                img.src = "./images/tick.png"; // Change to a different tick image
+              } else {
+                img.src = "./images/tick2.png"; // Revert to default
+              }
+            }
+            </script>
+        </div>
+        <div class="line3">
+          <nav class="music" onclick="togglemusic()">
+            <img id="musicbtn" src="./images/tick2.png" alt="" />
+            <p>Music</p>
+          </nav>
+          <script>
+            function togglemusic() {
+              let music = document.querySelector(".music"); // Fixed selector
+              let img = document.getElementById("musicbtn"); // Updated ID to match the image
+            
+              music.classList.toggle("changed");
+            
+              if (music.classList.contains("changed")) {
+                img.src = "./images/tick.png"; // Change to a different tick image
+              } else {
+                img.src = "./images/tick2.png"; // Revert to default
+              }
+            }
+            </script>
+        </div>
+      </div>
+      <div class="Intro">
+        <div class="Introduction">
+          <p>Introduction video</p>
+        </div>
+        <div class="photo">
+          <img src="./images/photo.png" alt="" />
+        </div>
+      </div>
+      <div class="details">
+        <div class="others">
+          <p>Others</p>
+        </div>
+        <div class="add-new">
+          <p>+ Add new</p>
+        </div>
+        <div class="PDF">
+          <img src="./images/pdf.png" alt="" />
+          <p>Sophia Paul PDF</p>
+        </div>
+      </div>
+      <div class="save">
+        <p>Save changes</p>
+      </div>
+      <div class="bottom-bar">
+        <div class="clients">
+          <img src="./images/clients.png" alt="" />
+          <p>Clients</p>
+        </div>
+        <div class="home">
+          <img src="./images/home.png" alt="" />
+          <p>Home</p>
+        </div>
+        <div class="business">
+          <img src="./images/business.png" alt="" />
+          <p>Business</p>
+        </div>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
